@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
-import { CURRENCIES, FEE } from '../data.js'
+import { CURRENCIES, FEE, STATS, STEPS } from '../data.js'
+import Markets from '../components/Markets.jsx'
+import { addOrder } from '../api/orders.js'
 
 export default function Exchange({ user, go }) {
   const [give, setGive] = useState('USDT')
@@ -21,7 +23,8 @@ export default function Exchange({ user, go }) {
     if (give === take) return setMsg('Choose two different currencies.')
     if (!(receive > 0)) return setMsg('Enter a valid amount.')
     if (wallet.trim().length < 10) return setMsg('Enter a valid payout address / account.')
-    setMsg(`Demo order created: ${amount} ${give} → ~${receive.toFixed(8)} ${take}. Connect the backend to process it.`)
+    const o = addOrder(user.email, { give, take, amount: +amount, receive: +receive.toFixed(8), wallet: wallet.trim() })
+    setMsg(`Order ${o.id} created: ${amount} ${give} → ~${receive.toFixed(8)} ${take}. See it in your Dashboard.`)
   }
 
   const Sel = ({ v, set }) => (
@@ -31,7 +34,7 @@ export default function Exchange({ user, go }) {
   )
 
   return (
-    <>
+    <div className="stack">
       <section className="notice-box">
         <b>Compliance notice.</b> Transactions may be screened for AML compliance and some may be held for identity verification. See KYC/AML.
       </section>
@@ -64,6 +67,19 @@ export default function Exchange({ user, go }) {
         </div>
         {msg && <p className="full notice">{msg}</p>}
       </form>
-    </>
+
+      <section className="stats">
+        {STATS.map(([k, v]) => <div key={k} className="panel stat"><b>{v}</b><span className="muted">{k}</span></div>)}
+      </section>
+
+      <Markets onPick={(code) => { if (code === give) setGive(take); setTake(code); window.scrollTo({ top: 0, behavior: 'smooth' }) }} />
+
+      <section className="panel">
+        <h2>How it works</h2>
+        <div className="steps">
+          {STEPS.map(([t, d], i) => <div key={t}><span className="num">{i + 1}</span><h4>{t}</h4><p className="muted">{d}</p></div>)}
+        </div>
+      </section>
+    </div>
   )
 }

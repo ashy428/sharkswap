@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Exchange from './pages/Exchange.jsx'
 import { Reviews, News, Rules, Kyc, Contacts, About } from './pages/Static.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import { LogIn, SignUp } from './pages/Auth.jsx'
 import { currentUser, logOut } from './api/auth.js'
 
-const ROUTES = { '': Exchange, reviews: Reviews, news: News, rules: Rules, kyc: Kyc, contacts: Contacts, about: About, login: LogIn, signup: SignUp }
+const ROUTES = { '': Exchange, reviews: Reviews, news: News, rules: Rules, kyc: Kyc, contacts: Contacts, about: About, dashboard: Dashboard, login: LogIn, signup: SignUp }
 
 const getRoute = () => window.location.hash.replace(/^#\/?/, '').split('?')[0]
 

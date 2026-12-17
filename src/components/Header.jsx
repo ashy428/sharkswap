@@ -15,6 +15,7 @@ export default function Header({ route, user, go, onLogout }) {
       <div className="auth-actions">
         {user ? (
           <>
+            <button className="link" onClick={() => go('dashboard')}>Dashboard</button>
             <span className="muted who">{user.email}</span>
             <button className="btn" onClick={onLogout}>Log out</button>
           </>
